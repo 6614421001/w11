@@ -1,0 +1,17 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Tag {
+  id       Int    @id @default(autoincrement())
+  tag_name String @db.VarChar(100)
+
+  @@unique([tag_name])  // กันชื่อ tag ซ้ำ (แนะนำ)
+  @@map("tag")          // map ไปที่ชื่อตาราง tag ตามโจทย์
+}
